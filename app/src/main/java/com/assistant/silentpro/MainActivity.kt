@@ -226,7 +226,7 @@ class MainActivity : AppCompatActivity() {
                 val url = URL("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$apiKey")
                 val conn = url.openConnection() as HttpURLConnection
                 conn.requestMethod = "POST"
-                conn.setRequestProperty("Content-Type", "application/json")
+                conn.setRequestProperty("Content-Type", "application/json"); conn.setRequestProperty("x-goog-api-key", apiKey)
                 conn.doOutput = true
 
                 val body = JSONObject().apply {
@@ -250,7 +250,7 @@ class MainActivity : AppCompatActivity() {
                 }
             } catch (e: Exception) {
                 withContext(Dispatchers.Main) {
-                    Toast.makeText(this@MainActivity, "❌ কানেকশন এরর: ${e.message}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this@MainActivity, "❌ কানেকশন এরর: ${e.javaClass.simpleName}: ${e.message ?: "Check internet"}", Toast.LENGTH_LONG).show()
                 }
             }
         }

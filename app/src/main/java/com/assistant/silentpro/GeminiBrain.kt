@@ -27,7 +27,7 @@ class GeminiBrain(private val context: Context) {
         val apiKey = prefs.getString("gemini_api_key", "")?.trim() ?: ""
 
         if (apiKey.isEmpty()) {
-            showToast("API Key ফাঁকা! অ্যাপ ওপেন করে AIzaSy... কী সেভ করুন।")
+            showToast("API Key ফাঁকা! অ্যাপ ওপেন করে কী সেভ করুন।")
             historyDb.insertRecord(userText, "API Key missing in settings", "FAILED")
             return@withContext JSONArray()
         }
@@ -39,7 +39,7 @@ class GeminiBrain(private val context: Context) {
             "Accessibility Service is OFF (Screen reading disabled)"
         }
 
-        val urlString = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$apiKey"
+        val urlString = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
         val systemPrompt = """
             You are SilentAgent Pro, a deeply integrated Android AI assistant with screen-reading and UI control abilities.
             Convert the user's Bengali or English command into a raw JSON array of sequential actions.
@@ -84,6 +84,7 @@ class GeminiBrain(private val context: Context) {
             val conn = url.openConnection() as HttpURLConnection
             conn.requestMethod = "POST"
             conn.setRequestProperty("Content-Type", "application/json")
+            conn.setRequestProperty("x-goog-api-key", apiKey)
             conn.connectTimeout = 15000
             conn.readTimeout = 20000
             conn.doOutput = true
@@ -124,9 +125,9 @@ class GeminiBrain(private val context: Context) {
 
             return@withContext JSONArray(rawText)
         } catch (e: Exception) {
-            val errMsg = "Network/Parse Error: ${e.message}"
-            showToast(errMsg)
-            historyDb.insertRecord(userText, errMsg, "FAILED")
+            val errDetail = "${e.javaClass.simpleName}: ${e.message ?: "No detail"}"
+            showToast(errDetail)
+            historyDb.insertRecord(userText, errDetail, "FAILED")
             return@withContext JSONArray()
         }
     }
