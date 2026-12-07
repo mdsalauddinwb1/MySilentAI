@@ -223,10 +223,13 @@ class MainActivity : AppCompatActivity() {
         Toast.makeText(this, "API Key যাচাই করা হচ্ছে...", Toast.LENGTH_SHORT).show()
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                val url = URL("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$apiKey")
+                val url = URL("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent")
                 val conn = url.openConnection() as HttpURLConnection
                 conn.requestMethod = "POST"
-                conn.setRequestProperty("Content-Type", "application/json"); conn.setRequestProperty("x-goog-api-key", apiKey)
+                conn.setRequestProperty("Content-Type", "application/json")
+                conn.setRequestProperty("x-goog-api-key", apiKey)
+                conn.connectTimeout = 15000
+                conn.readTimeout = 15000
                 conn.doOutput = true
 
                 val body = JSONObject().apply {
@@ -239,18 +242,18 @@ class MainActivity : AppCompatActivity() {
                     })
                 }
                 OutputStreamWriter(conn.outputStream).use { it.write(body.toString()) }
-                val code = conn.responseCode
+                val codeRes = conn.responseCode
                 withContext(Dispatchers.Main) {
-                    if (code == 200) {
+                    if (codeRes == 200) {
                         Toast.makeText(this@MainActivity, "✅ API Key একদম সঠিক ও সচল!", Toast.LENGTH_LONG).show()
                     } else {
-                        val err = conn.errorStream?.bufferedReader()?.readText() ?: "HTTP $code"
-                        Toast.makeText(this@MainActivity, "❌ API Error ($code): ${err.take(90)}", Toast.LENGTH_LONG).show()
+                        val err = conn.errorStream?.bufferedReader()?.readText() ?: "HTTP $codeRes"
+                        Toast.makeText(this@MainActivity, "❌ API Error ($codeRes): ${err.take(90)}", Toast.LENGTH_LONG).show()
                     }
                 }
             } catch (e: Exception) {
                 withContext(Dispatchers.Main) {
-                    Toast.makeText(this@MainActivity, "❌ কানেকশন এরর: ${e.javaClass.simpleName}: ${e.message ?: "Check internet"}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this@MainActivity, "❌ কানেকশন এরর: ${e.javaClass.simpleName}: ${e.message ?: "No detail"}", Toast.LENGTH_LONG).show()
                 }
             }
         }
