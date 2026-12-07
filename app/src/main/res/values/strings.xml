@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">SilentAgent Pro</string>
+    <string name="accessibility_service_description">স্ক্রিনের লেখা পড়া এবং ভয়েস কমান্ড অনুযায়ী অ্যাপের ভেতরে বাটন ক্লিক ও টাইপ করার জন্য এই অনুমতি প্রয়োজন।</string>
+</resources>
