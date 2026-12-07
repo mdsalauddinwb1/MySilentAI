@@ -39,7 +39,7 @@ class GeminiBrain(private val context: Context) {
             "Accessibility Service is OFF (Screen reading disabled)"
         }
 
-        val urlString = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+        val urlString = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent"
         val systemPrompt = """
             You are SilentAgent Pro, a deeply integrated Android AI assistant with screen-reading and UI control abilities.
             Convert the user's Bengali or English command into a raw JSON array of sequential actions.
